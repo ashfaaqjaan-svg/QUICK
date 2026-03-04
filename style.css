@@ -1,0 +1,848 @@
+/* ==========================================================================
+   Luxury Theme Variables - Edit by Madiha
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --color-blush-light: #FDF6F7;
+    /* Very light pink background */
+    --color-blush: #F5E6E8;
+    /* Soft pink for sections */
+    --color-blush-dark: #D4B8B9;
+    /* Border accents */
+    --color-beige: #FDFBF7;
+    /* Warm beige alternative background */
+    --color-gold: #C5A059;
+    /* Luxury gold for icons, buttons, highlights */
+    --color-gold-hover: #A68037;
+    --color-white: #FFFFFF;
+
+    /* Text Colors */
+    --text-dark: #2C2825;
+    /* Almost black for headings */
+    --text-body: #5A544F;
+    /* Soft dark grey for readable body text */
+    --text-light: #8A817C;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    /* English luxury headings */
+    --font-body: 'Outfit', sans-serif;
+    /* English clear body */
+    --font-urdu: 'Noto Nastaliq Urdu', serif;
+    /* Elegant Urdu text */
+
+    /* Layout & Spacing */
+    --header-height: 80px;
+    --section-padding: 5rem 0;
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-urdu);
+    /* Base font is Urdu as requested */
+    color: var(--text-body);
+    background-color: var(--color-beige);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* English Text Overrides */
+.dir-ltr,
+.en-text,
+h1,
+h2,
+h3,
+.btn,
+.nav-link {
+    font-family: var(--font-heading);
+    direction: ltr;
+    /* Ensure English elements read left to right */
+}
+
+p.en-text,
+.nav-link,
+.btn {
+    font-family: var(--font-body);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Typography Styles
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.gold-text {
+    color: var(--color-gold);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-blush);
+    color: var(--color-gold);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+    transition: var(--transition);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    flex-direction: row-reverse;
+    /* RTL Layout adjustment */
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    direction: ltr;
+    /* English Name */
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 0;
+    color: var(--color-gold);
+    letter-spacing: 1px;
+}
+
+.logo .tagline {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-light);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-gold);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    /* RTL context */
+    width: 0;
+    height: 2px;
+    background-color: var(--color-gold);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+    min-height: 100vh;
+    padding-top: var(--header-height);
+    background-color: var(--color-blush-light);
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* Placeholder for background hero image */
+    background-image: linear-gradient(rgba(253, 246, 247, 0.9), rgba(253, 246, 247, 0.7));
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.hero-text {
+    max-width: 600px;
+    text-align: right;
+    /* RTL context */
+}
+
+.sub-headline {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-body);
+    margin-bottom: 0.5rem;
+}
+
+.main-headline {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-intro {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    /* RTL context */
+}
+
+/* ==========================================================================
+   Floating Action Buttons
+   ========================================================================== */
+.floating-actions {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    /* RTL, putting actions on bottom left */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+}
+
+.float-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+}
+
+.whatsapp-btn {
+    background-color: #25D366;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+}
+
+.call-btn {
+    background-color: var(--color-gold);
+}
+
+.call-btn:hover {
+    background-color: var(--color-gold-hover);
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Responsive Design (Mobile First adjustments)
+   ========================================================================== */
+/* ==========================================================================
+   Section Layouts & General Styles
+   ========================================================================== */
+.section-padding {
+    padding: var(--section-padding);
+}
+
+.bg-blush {
+    background-color: var(--color-blush-light);
+}
+
+.bg-blush-dark {
+    background-color: var(--color-blush);
+}
+
+.bg-beige {
+    background-color: var(--color-beige);
+}
+
+.section-header {
+    margin-bottom: 3.5rem;
+}
+
+.section-header.center {
+    text-align: center;
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    color: var(--color-gold);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.section-desc {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-body);
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    padding: 1rem;
+}
+
+.about-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* RTL context */
+    width: 90%;
+    height: 90%;
+    border: 2px solid var(--color-gold);
+    border-radius: var(--border-radius);
+    z-index: -1;
+}
+
+.rounded-image {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+}
+
+.about-text {
+    direction: rtl;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.about-highlights {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.about-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background-color: var(--color-white);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    transition: var(--transition);
+    border-top: 3px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-top-color: var(--color-gold);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.service-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.service-card .ur-text {
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.service-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-blush);
+    direction: ltr;
+}
+
+.price {
+    font-weight: 600;
+    color: var(--color-gold);
+    font-family: var(--font-body);
+}
+
+.btn-text {
+    font-family: var(--font-urdu);
+    color: var(--text-dark);
+    font-weight: 700;
+    position: relative;
+}
+
+.btn-text::after {
+    content: '\f104';
+    /* FontAwesome left arrow for RTL */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-right: 5px;
+    color: var(--color-gold);
+    transition: var(--transition);
+}
+
+.btn-text:hover::after {
+    margin-right: 10px;
+}
+
+/* ==========================================================================
+   Gallery Section
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.placeholder-img {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.gallery-item:hover .placeholder-img {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Reviews & FAQ Section
+   ========================================================================== */
+.testimonial-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.testimonial-card {
+    background-color: var(--color-white);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '\f10e';
+    /* Quote right */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--color-blush);
+    opacity: 0.5;
+}
+
+.stars {
+    margin-bottom: 1rem;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.testimonial-card h5 {
+    color: var(--text-dark);
+    font-family: var(--font-heading);
+}
+
+.faq-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    direction: ltr;
+    /* English FAQ */
+}
+
+.faq-question h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.faq-question i {
+    transition: var(--transition);
+    color: var(--color-gold);
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    direction: ltr;
+}
+
+.faq-item.active .faq-answer {
+    padding: 0 1.5rem 1.5rem;
+    max-height: 200px;
+    /* arbitrary max-height for animation */
+}
+
+/* ==========================================================================
+   Contact & Booking Section
+   ========================================================================== */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+.info-item h4 {
+    margin-bottom: 0.2rem;
+    font-family: var(--font-heading);
+}
+
+.contact-form-container {
+    background-color: var(--color-white);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: #FAFAFA;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.mt-5 {
+    margin-top: 3rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   Footer Placeholder (Can be added later if needed, currently actions cover it)
+   ========================================================================== */
+
+/* ==========================================================================
+   Responsive Design (Mobile First adjustments - Continued)
+   ========================================================================== */
+@media (max-width: 992px) {
+
+    .about-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .about-image {
+        order: -1;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .main-headline {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        top: var(--header-height);
+        right: -100%;
+        width: 100%;
+        height: calc(100vh - var(--header-height));
+        background-color: var(--color-white);
+        flex-direction: column;
+        justify-content: center;
+        transition: right 0.3s ease;
+        padding: 2rem;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .nav-cta {
+        margin-top: 1rem;
+    }
+
+    .hero-text {
+        text-align: center;
+        /* Center on mobile */
+        margin: 0 auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .floating-actions {
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .float-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
